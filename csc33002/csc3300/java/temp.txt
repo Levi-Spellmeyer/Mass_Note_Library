@@ -1,0 +1,34 @@
+// Assignment: Classroom Reservation System Database Design--------------------
+app.post("/CreateRooms",(req,res,next) => {
+    let strRoomNum = req.body.RoomNumber
+    console.log(strRoomNum)
+    let intCapacity = req.body.Capacity
+    console.log(intCapacity)
+    let strEquipment = req.body.Equipment
+    console.log(strEquipment)
+    let strClassroomID = uuidv4()
+
+    let strCommand = "INSERT INTO tblClassrooms (RoomNumber,Capacity,Equipment,Active) VALUES (?,?,?,1)"
+    
+    condibbs.getConnection(function(err,connection){
+        if(err){
+            console.log(err)
+            res.status(500).json({status:"error",message:err})
+        } else {
+            condibbs.query(strCommand,[strRoomNum,intCapacity,strEquipment],function(err,result){
+                if(err){
+                    console.log(err)
+                    res.status(500).json({status:"error",message:err})
+                } else {
+                    res.status(201).json({status:"success",classroomid:strClassroomID})
+                }
+            })
+        }
+    })
+})
+
+
+//____________________________________________________________________________
+
+
+password123!

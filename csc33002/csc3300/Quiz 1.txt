@@ -1,0 +1,82 @@
+Levi Spellmeyer
+
+1.
+CREATE TABLE tblCustomerData(
+	CustomerID VARCHAR(12),
+    FirstName VARCHAR(25),
+    LastName VARCHAR(35),
+    PhoneNumber VARCHAR(7),
+    PrimaryAddressID VARCHAR(85),
+    OtherAddressID VARCHAR(85),
+	PRIMARY KEY(CustomerID),
+    FOREIGN KEY(PrimaryAddressID) REFERENCES tblAddress(AddressID),
+	FOREIGN KEY(OtherAddressID) REFERENCES tblAddress(AddressID),
+      FOREIGN KEY(PhoneNumber) REFERENCES tblOrderData(OrderedBy)
+);
+CREATE TABLE tblAddress(
+	AddressID VARCHAR(85),
+    Address VARCHAR(85),
+	StreetName VARCHAR(85),
+    State VARCHAR(30),
+    ZipCode VARCHAR(5),
+    AreaCode VARCHAR(3),
+    City VARCHAR(25),
+    PRIMARY KEY(AddressID)
+);
+CREATE TABLE tblOrderData(
+	OrderNum VARCHAR(20),
+  OrderedBy VARCHAR(7),
+    OrderDateTime DATETIME,
+    Indicator BOOLEAN,
+    PRIMARY KEY(OrderNum)
+);
+CREATE TABLE tblItemData(
+	ItemID VARCHAR(20),
+	Description VARCHAR(100),
+    Quantity INT,
+    Price FLOAT,
+    PRIMARY KEY(ItemID)
+);
+
+
+
+
+2.
+INSERT INTO tblAddress VALUES('A13579', '10 E Broad Street', 'Broad Street', 'TN', '38506', '931', 'Cookeville');
+INSERT INTO tblCustomerData VALUES('C12345', 'Peter', 'Griffin', '5262125', 'A13579', 'A13579');
+
+
+
+
+3.
+INSERT INTO tblItemData VALUES('SausagePizza','Pizza with sausage on it','14.53');
+INSERT INTO tblOrderData VALUES('220925-01', 'SausagePizza', '2', '2024-09-25 02:00:00', FALSE);
+
+
+4.
+UPDATE tblItemData SET Price=12.99 WHERE ItemID='SausagePizza';
+
+
+5.
+would use the Update command or insert command to add a new item to the order data table making/ adding the vanilla coke
+
+use insert into tblItemData to add an entry for the vanilla coke item on the menu
+
+
+6.
+SELECT OrderNum as 'OrderNumber', FirstName as 'Customer Name' From
+use multiple joins to gather the information across multiple tables.
+
+Select _____
+From ____
+Left Join ____ on ___
+Right join___ on ____
+
+7.
+Use the Delete on tblOrderData where OrderNum='220925-01'
+
+
+8.
+Drop tblOrderData;
+
+

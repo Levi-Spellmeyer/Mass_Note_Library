@@ -1,0 +1,24 @@
+CREATE TABLE tblClassrooms(
+	ClassroomID INT AUTO_INCREMENT,
+    RoomNumber VARCHAR(10) UNIQUE NOT NULL,
+    Capacity INT NOT NULL,
+    Equipment VARCHAR(500) NULL,
+    Active BOOL DEFAULT TRUE,
+    PRIMARY KEY (ClassroomID)
+);
+CREATE TABLE tblReservations(
+	ReservationID INT AUTO_INCREMENT,
+    ClassroomID INT NOT NULL,
+    UserID VARCHAR(50) NOT NULL,
+    SartDateTime  DATETIME NOT NULL,
+    EndDateTime DATETIME NOT NULL,
+    PRIMARY KEY (ReservationID),
+    FOREIGN KEY (ClassroomID) REFERENCES tblClassrooms(ClassroomID),
+    FOREIGN KEY (UserID) REFERENCES tblUsers(UserID)
+);
+
+INSERT into tblClassrooms (RoomNumber, Capacity, Equipment) VALUES ('BRUN110',30,'ProJector,WhiteBoard');
+INSERT into tblClassrooms (RoomNumber, Capacity, Equipment) VALUES ("CLEM212",50,"Smartboard,Computer Lab");
+INSERT into tblClassrooms (RoomNumber, Capacity, Equipment) VALUES ("PRSC228",40,"Whiteboard");
+INSERT into tblClassrooms (RoomNumber, Capacity, Equipment, Active) VALUES ("BRUN327",25,"Projector,Conference Phone",0);
+INSERT into tblClassrooms (RoomNumber, Capacity, Equipment) VALUES ("CLEM415",60,"Smartboard, Projector");

@@ -1,0 +1,76 @@
+NOTE: Document has lines formatted correctly and lined up but when submitting some are tabbed over more than others
+
+Scenario 1:
+
+A.)
+CREATE TABLE tblInstructor(
+	FirstName VARCHAR(25),
+    	LastName VARCHAR(35),
+   	InstructorEmail VARCHAR(55),
+   	InstructorID VARCHAR(25),
+  	PRIMARY KEY(Instructorid)
+);
+CREATE TABLE tblCourses (
+	CourseCRN VARCHAR(10),
+    	CourseDepartment VARCHAR(5),
+   	CourseNumber INT,
+   	MaxCapacity INT,
+  	Instructor VARCHAR(25),
+	PRIMARY KEY(CourseCRN),
+	FOREIGN KEY (Instructor) REFERENCES tblInstructor(InstructorID)
+);
+
+
+B.)
+INSERT INTO tblInstructor VALUES('Ben','Burchfield','BurchField@tntech.edu',"T00345711");
+INSERT INTO tblInstructor VALUES('Cristina','Randal','Randal@tntech.edu',"T00345329");
+INSERT INTO tblInstructor VALUES('Prantar','Gnosh','Gnosh@tntech.edu',"T00123411");
+INSERT INTO tblInstructor VALUES('Paul','Tinker','Tinker@tntech.edu',"T00309141"); 
+INSERT INTO tblInstructor VALUES('Brandon','Vandergriff','Vandergriff@tntech.edu',"T00345094");
+INSERT INTO tblInstructor VALUES('April','Crockett','Crockett@tntech.edu',"T00945711");
+
+INSERT INTO tblCourses VALUES('10740','CSC','1300','90','T00345094');
+INSERT INTO tblCourses VALUES('80756','CSC','2400','40','T00123411');
+INSERT INTO tblCourses VALUES('10693','CSC','2510','40','T00345711');
+
+
+C.)  UPDATE tblCourses SET CourseDepartment='DS' WHERE CourseDepartment='CSC';
+
+
+D.)
+SELECT CourseCRN, CourseDepartment, FirstName, LastName
+FROM tblCourses
+LEFT JOIN tblInstructor on tblInstructor.InstructorID = tblCourses.Instructor;
+
+
+E.)
+DELETE FROM tblcourses WHERE Instructor IN (SELECT InstructorID FROM tblInstructor WHERE LastName = 'Burchfield');
+DELETE FROM tblinstructor WHERE lastname='Burchfield';
+
+
+
+Scenario 2:
+
+A.) 	I created only one table for this scenario and all the specified values in the instructions be came my columns. In addition to the values specified in the instructions I added a Student T number column that way I had a strong primary key. All the values in the table relate to the student information needed to store ticket information so I did not see a reason to create more than one table.
+
+B.)
+CREATE TABLE tblTickets(
+	StudentTNumber VARCHAR(10),
+    	StudentEmail VARCHAR(60),
+    	FirstName VARCHAR(25),
+   	LastName VARCHAR(35),
+    	NumTickets INT,
+    	PRIMARY KEY(StudentTNumber)
+);
+
+
+C.) INSERT INTO tblTickets VALUES('T00467366','lgspellmey42@tntech.edu','Levi','Spellmeyer',1);
+      INSERT INTO tblTickets VALUES('StudentTNumber','StudentEmail','FirstName','Lastname','NummTickets');
+
+D.) UPDATE tblTickets SET	 NumTickets='2' WHERE StudentTNumber='T00467366';
+
+
+E.) UPDATE tblTickets SET NumTickets='0';
+
+
+

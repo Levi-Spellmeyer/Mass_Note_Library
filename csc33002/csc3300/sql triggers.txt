@@ -1,0 +1,44 @@
+CREATE TABLE tblEmployeeSalary(
+	employee_id  VARCHAR(15),
+	first_name VARCHAR(20),
+	last_name VARCHAR(35),
+	occupation VARCHAR(35),
+	salary int,
+    	PRIMARY KEY (employee_id)
+);
+
+
+
+CREATE TABLE tblEmployeeDemographics(
+	employee_id VARCHAR(15),
+	first_name VARCHAR(20),
+	last_name VARCHAR(35),
+	age INT,
+	gender VARCHAR(10),
+	birth_date DATE,
+        PRIMARY KEY (employee_id)
+);
+
+
+
+DELIMITER $$
+CREATE TRIGGER employee_insert
+	AFTER INSERT ON tblEmployeeSalary
+    	FOR EACH ROW
+BEGIN
+	INSERT INTO tblEmployeeDemographics (employee_id, first_name, last_name)
+    	VALUES (NEW.employee_id, NEW.first_name, NEW.last_name);
+END $$
+DELIMITER ;
+
+
+
+
+DELIMITER $$
+CREATE TRIGGER employee_remove
+	AFTER DELETE ON tblEmployeeSalary
+    	FOR EACH ROW
+BEGIN
+	DELETE FROM tblEmployeeDemographics WHERE employee_id = OLD.employee_id;
+END $$
+DELIMITER ;

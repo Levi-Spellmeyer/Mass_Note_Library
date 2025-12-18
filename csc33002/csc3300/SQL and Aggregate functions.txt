@@ -1,0 +1,35 @@
+1. 
+INSERT INTO tblBreed VALUES('65a7985f-68de-46ba-b2d6-c292427f79d9', 'Chocolate Maran', 'Dark Brown'), 
+('0392cdaa-1f52-498f-b3e3-1942758a5bc6', 'Rhode Island Red', 'Light Brown'),
+('c2274d0b-f0eb-4b38-95eb-4db1f7aae411', 'Easter Egger', 'Green');
+
+
+2. 
+INSERT INTO tblChickens VALUES ('4e3305bf-9ef5-460a-909a-a6f32b28077e', 'Henifer Aniston', '2023-08-02', '65a7985f-68de-46ba-b2d6-c292427f79d9', NULL);
+
+
+3. 
+SELECT SUM(Qty) AS 'TotalEggs' FROM tblEggLog GROUP BY ChickenID HAVING ChickenID='4e3305bf-9ef5-460a-909a-a6f32b28077e';
+
+
+4.
+Select SUM(Qty) AS 'TotalEggs' FROM tblEggLog LEFT JOIN tblChickens ON tblEggLog.ChickenID = tblChickens.ChickenID 
+WHERE tblChickens.HRName = 'Henifer Aniston';
+
+
+5.
+SELECT COUNT(*) FROM tblEggLog WHERE Qty > 1;
+
+
+
+6.
+SELECT HRName, Description FROM tblBreed LEFT JOIN tblChickens on tblBreed.BreedID = tblChickens.BreedID WHERE EggColor like '%brown%';
+
+
+
+7.
+SELECT tblChickens.* FROM tblChickens JOIN tblBreed ON tblChickens.BreedID = tblBreed.BreedID WHERE Description = 'Chocolate Maran';
+
+
+
+
