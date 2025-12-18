@@ -1,0 +1,99 @@
+BITS 32
+
+SYS_EXIT equ 1
+SYS_READ equ 3
+SYS_WRITE equ 4
+STDIN equ 0
+STDOUT equ 1
+
+SECTION .data
+  enter_string DB 'Please enter a string: '
+  len_string_prompt EQU $-enter_string
+
+  msg_palindrome DB 'It is a palindrome'
+  len_msg_palindrome EQU $-msg_palindrome
+
+  msg_not_p DB 'It is NOT a palindrome'
+  len_not_p EQU $-msg_not_p
+
+SECTION .bss
+  buffer RESB 1024
+
+
+SECTION .text
+  GLOBAL _start
+
+
+_start:
+  program_loop:  
+
+    mov eax, SYS_WRITE        ; Displays input prompt to user
+    mov ebx, STDOUT
+    mov ecx, enter_string
+    mov edx, len_string_prompt
+    int 0x80
+
+    mov eax, SYS_READ         ; Reads in the users message
+    mov ebx, STDIN
+    mov ecx, buffer
+    mov edx, 1024
+    int 0x80    
+
+    cmp [buffer], 10    ; If only thing stored in buffer is newline end program
+    je exit_program:
+
+    dec eax     ; removes the newline from buffer
+
+    call is_palindrome
+
+    cmp eax, 1  ; checks if value is 1 else 0 to determine what message to display
+    jne is_not
+    jmp display_output
+
+    display_output:
+      mov eax, SYS_WRITE
+      mov ebx, STDOUT
+      mov ecx, msg_palindrome
+      mov edx, len_msg_palindrome
+      int 0x80
+      jmp program_loop    ; Loop continue until user hits enter with no input string
+
+    is_not:
+      mov eax, SYS_WRITE
+      mov ebx, STDOUT
+      mov ecx, msg_not_p
+      mov edx, len_not_p
+      int 0x80
+      jmp program_loop    ; Loop continue until user hits enter with no input string
+
+
+  exit_program:
+    mov eax, SYS_EXIT
+    int 0x80
+
+is_palindrome:
+  mov esi, buffer
+  mov edi, buffer
+  add edi, eax
+  dec edi
+
+  compare:
+    cmp esi, edi
+    jge palindrome
+
+    mov al, byte [esi]
+    mov bl, byte [edi]
+    cmp al,bl
+    jne not_palindrome
+
+    inc esi
+    dec edi
+    jmp compare
+
+  palindrome:
+    mov eax, 1
+    ret
+
+  not_palindrome:
+    mov eax, 0
+    ret
